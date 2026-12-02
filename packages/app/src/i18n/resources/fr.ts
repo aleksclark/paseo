@@ -2256,6 +2256,7 @@ export const fr: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "Image",
           source: "Source",
         },

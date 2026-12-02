@@ -2215,6 +2215,7 @@ export const ko: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "이미지",
           source: "소스",
         },

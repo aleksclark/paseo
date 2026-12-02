@@ -2226,6 +2226,7 @@ export const ja: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "画像",
           source: "ソース",
         },

@@ -2243,6 +2243,7 @@ export const ptBR: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "Imagem",
           source: "Fonte",
         },

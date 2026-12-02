@@ -2259,6 +2259,7 @@ export const es: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "Imagen",
           source: "Código fuente",
         },

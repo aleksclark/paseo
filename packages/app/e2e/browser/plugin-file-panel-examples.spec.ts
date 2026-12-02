@@ -138,6 +138,20 @@ async function expectMarkdownEditor(page: Page, text: string) {
   await expect(editor).toBeInViewport({ ratio: 1 });
 }
 
+test("opens a workspace PDF in the built-in panel without a plugin", async ({ page }, testInfo) => {
+  const workspace = await seedWorkspace({
+    repoPrefix: "builtin-pdf-",
+    repo: { files: [{ path: "report.PDF", content: samplePdf() }] },
+  });
+  await page.setViewportSize(WIDE);
+  await gotoWorkspace(page, workspace.workspaceId);
+  await openFileExplorer(page);
+  await openFile(page, "report.PDF");
+  await expect(page.getByTestId("pdf-file-preview")).toBeVisible();
+  await expectPdfViewerReady(page);
+  await captureWideAndCompact(page, testInfo, "builtin-pdf", () => expectPdfViewerReady(page));
+});
+
 test("directory examples mount the PDF frame and write Markdown through the file handle", async ({
   page,
 }, testInfo) => {
@@ -174,6 +188,8 @@ test("directory examples mount the PDF frame and write Markdown through the file
     await gotoWorkspace(page, workspace.workspaceId);
     await openFileExplorer(page);
     await openFile(page, "report.pdf");
+    await page.getByRole("radio", { name: "PDF — pdf-panel", exact: true }).click();
+    await page.getByRole("button", { name: "Use", exact: true }).click();
     await expect(page.getByTitle("Document preview", { exact: true })).toHaveAttribute(
       "src",
       /^blob:/,
