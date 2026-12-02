@@ -193,6 +193,7 @@ test("directory examples mount the PDF frame and write Markdown through the file
     await openFileExplorer(page);
     await openFile(page, "report.pdf");
     await page.getByRole("radio", { name: "PDF — pdf-panel", exact: true }).click();
+    await page.getByRole("checkbox", { name: "Don't ask me again", exact: true }).click();
     await page.getByRole("button", { name: "Use", exact: true }).click();
     await expect(page.getByTitle("Document preview", { exact: true })).toHaveAttribute(
       "src",
