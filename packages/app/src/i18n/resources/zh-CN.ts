@@ -2314,6 +2314,7 @@ export const zhCN: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "图片",
           source: "源代码",
         },

@@ -2368,6 +2368,7 @@ export const en = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "Image",
           source: "Source",
         },

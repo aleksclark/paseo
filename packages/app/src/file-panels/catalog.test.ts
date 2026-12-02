@@ -63,6 +63,13 @@ describe("built-in file panels", () => {
     expect(resolution.associatedPanelId).toBeNull();
   });
 
+  it("opens a PDF as a read-only document without plugins", () => {
+    expect(candidateIds({ path: "chapters/Capítulo-01.PDF", kind: "binary" })).toEqual([
+      "builtin:pdf",
+    ]);
+    expect(candidateIds({ path: "chapters/book.pdf.zip", kind: "binary" })).toEqual([]);
+  });
+
   it("has no Source for files that are not text", () => {
     expect(candidateIds({ path: "archive.zip", kind: "binary" })).toEqual([]);
   });

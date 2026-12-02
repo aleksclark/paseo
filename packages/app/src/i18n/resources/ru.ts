@@ -2378,6 +2378,7 @@ export const ru: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "Изображение",
           source: "Исходный текст",
         },

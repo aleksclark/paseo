@@ -2338,6 +2338,7 @@ export const ar: TranslationResources = {
           owner: "Paseo",
           markdown: "Markdown",
           html: "HTML",
+          pdf: "PDF",
           image: "صورة",
           source: "المصدر",
         },
