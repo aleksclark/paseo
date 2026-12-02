@@ -143,13 +143,17 @@ test("opens a workspace PDF in the built-in panel without a plugin", async ({ pa
     repoPrefix: "builtin-pdf-",
     repo: { files: [{ path: "report.PDF", content: samplePdf() }] },
   });
-  await page.setViewportSize(WIDE);
-  await gotoWorkspace(page, workspace.workspaceId);
-  await openFileExplorer(page);
-  await openFile(page, "report.PDF");
-  await expect(page.getByTestId("pdf-file-preview")).toBeVisible();
-  await expectPdfViewerReady(page);
-  await captureWideAndCompact(page, testInfo, "builtin-pdf", () => expectPdfViewerReady(page));
+  try {
+    await page.setViewportSize(WIDE);
+    await gotoWorkspace(page, workspace.workspaceId);
+    await openFileExplorer(page);
+    await openFile(page, "report.PDF");
+    await expect(page.getByTestId("pdf-file-preview")).toBeVisible();
+    await expectPdfViewerReady(page);
+    await captureWideAndCompact(page, testInfo, "builtin-pdf", () => expectPdfViewerReady(page));
+  } finally {
+    await workspace.cleanup();
+  }
 });
 
 test("directory examples mount the PDF frame and write Markdown through the file handle", async ({
